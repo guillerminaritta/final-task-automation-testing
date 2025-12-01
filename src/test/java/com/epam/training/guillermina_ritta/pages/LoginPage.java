@@ -11,19 +11,19 @@ import org.slf4j.LoggerFactory;
  * Page Object para la página de login de https://www.saucedemo.com/
  */
 public class LoginPage {
-
+    // creamos el logger para escribir en consola
     private static final Logger log = LoggerFactory.getLogger(LoginPage.class);
-
+    // centralizamos la url de la pagina para no escribirla en todos los tests
     private static final String PAGE_URL = "https://www.saucedemo.com/";
-
+    // driver que se usa en BaseTest
     private final WebDriver driver;
 
-    // Locators usando CSS
+    // Locators usando CSS --> para localizar elementos en la pagina
     private final By usernameInput = By.cssSelector("input[data-test='username']");
     private final By passwordInput = By.cssSelector("input[data-test='password']");
     private final By loginButton = By.cssSelector("input[data-test='login-button']");
     private final By errorMessage = By.cssSelector("h3[data-test='error']");
-
+    // recibe el driver desde el test
     public LoginPage(WebDriver driver) {
         this.driver = driver;
     }

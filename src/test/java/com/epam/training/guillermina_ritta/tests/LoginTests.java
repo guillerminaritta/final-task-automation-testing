@@ -14,6 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class LoginTests extends BaseTest {
 
     // UC-1: credenciales vacías
+    // DataProvider sirve para ejecutar el mismo test con distintos datos
     @DataProvider(name = "uc1Data", parallel = true)
     public Object[][] uc1Data() {
         return new Object[][]{
@@ -21,6 +22,7 @@ public class LoginTests extends BaseTest {
                         "Epic sadface: Username is required"}
         };
     }
+    // este DataProvider alimenta a el test shouldShowErrorWhenCredentialsAreEmpty
 
     // UC-2: falta password
     @DataProvider(name = "uc2Data", parallel = true)
@@ -30,6 +32,7 @@ public class LoginTests extends BaseTest {
                         "Epic sadface: Password is required"}
         };
     }
+    // este DataProvider alimenta a el test shouldShowErrorWhenPasswordIsMissing
 
     // UC-3: login válido – usernames aceptados con misma password
     @DataProvider(name = "uc3Users", parallel = true)
@@ -41,6 +44,7 @@ public class LoginTests extends BaseTest {
 //                {"performance_glitch_user"}
         };
     }
+    // este DataProvider alimenta a el test shouldLoginSuccessfullyWithValidCredentials
 
     /**
      * UC-1: Login form con username y password vacíos.
@@ -49,6 +53,7 @@ public class LoginTests extends BaseTest {
     public void shouldShowErrorWhenCredentialsAreEmpty(String username,
                                                        String password,
                                                        String expectedErrorMessage) throws InterruptedException {
+        // creamos un login page del login
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
 
@@ -64,12 +69,13 @@ public class LoginTests extends BaseTest {
         Thread.sleep(1000);
 
         // DEBUG: asegurarnos de que realmente quedaron vacíos
+        // obtiene lo que quedo en el input y lo limpia
         String usernameValue = loginPage.getUsernameValue();
         String passwordValue = loginPage.getPasswordValue();
         log.info("Valor username después de limpiar: '{}'", usernameValue);
         log.info("Valor password después de limpiar: '{}'", passwordValue);
 
-        // Por si acaso, si algún campo no está vacío lo vaciamos de nuevo
+        // si algún campo no está vacío lo vaciamos de nuevo
         if (!usernameValue.isEmpty()) {
             log.warn("Username no está vacío, lo limpio nuevamente");
             loginPage.clearUsername();
@@ -82,7 +88,7 @@ public class LoginTests extends BaseTest {
         // Paso 3: click en Login
         loginPage.clickLogin();
 
-        // Paso 4: validar mensaje
+        // Paso 4: validar mensaje que aparece con el esperado
         String actualError = loginPage.getErrorMessage();
         assertThat(actualError)
                 .as("Mensaje de error UC-1")
