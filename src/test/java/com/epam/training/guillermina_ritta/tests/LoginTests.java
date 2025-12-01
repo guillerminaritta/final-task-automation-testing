@@ -36,9 +36,9 @@ public class LoginTests extends BaseTest {
     public Object[][] uc3Users() {
         return new Object[][]{
                 {"standard_user"},
-                // podés agregar más si querés:
-                // {"problem_user"},
-                // {"performance_glitch_user"}
+//                {"locked_out_user"},
+//                {"problem_user"},
+//                {"performance_glitch_user"}
         };
     }
 
