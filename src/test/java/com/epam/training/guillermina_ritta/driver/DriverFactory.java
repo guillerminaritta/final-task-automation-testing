@@ -14,29 +14,29 @@ import java.time.Duration;
 /**
  * Singleton + ThreadLocal para manejar WebDriver en ejecución paralela.
  */
-// Driver encargado de crear, entregar y cerrar instancias de WebDriver
+// Driver responsible for creating, providing, and closing WebDriver instances
 public class DriverFactory {
-    // logger sirve para escribir informacion en consola o archivos
+    // Logger used to write information to the console or log files
     private static final Logger log = LoggerFactory.getLogger(DriverFactory.class);
-    // patron singleton --> asegura una sola fabrica en el sistema
+    // Singleton pattern --> ensures there is only one factory instance in the system
     private static final DriverFactory INSTANCE = new DriverFactory();
-    // refuerza que solo existe una instancia
+    // Reinforces that only one instance exists
     private DriverFactory() {
     }
 
     public static DriverFactory getInstance() {
         return INSTANCE;
     }
-    // cramos hilos para que cada hilo tenga su propio driver --> paralelismo
+    // We create a ThreadLocal so each thread has its own driver → enables parallel execution
     private final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
 
     public WebDriver getDriver(String browser) {
         if (driverThreadLocal.get() == null) {
             log.info("Creando WebDriver para navegador: {}", browser);
-            WebDriver driver = createDriver(browser);   // llama a un metodo que crea el driver
+            WebDriver driver = createDriver(browser);   // Calls a method that creates the driver
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
             driver.manage().window().maximize();
-            driverThreadLocal.set(driver);  // lo deja asociado al hilo actual
+            driverThreadLocal.set(driver);  // Associates it with the current thread
         }
         return driverThreadLocal.get();
     }
@@ -44,7 +44,7 @@ public class DriverFactory {
     private WebDriver createDriver(String browser) {
         String br = browser == null ? "chrome" : browser.toLowerCase();
 
-        switch (br) {   // evalua que navegador crear
+        switch (br) {   // Evaluates which browser to create
             case "firefox":
                 WebDriverManager.firefoxdriver().setup();
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
@@ -57,9 +57,9 @@ public class DriverFactory {
         }
     }
 
-    // cerrar el driver
+    // close the driver
     public void quitDriver() {
-        WebDriver driver = driverThreadLocal.get(); // obtiene el driver asociado al hilo actual
+        WebDriver driver = driverThreadLocal.get(); // Retrieves the driver associated with the current thread
         if (driver != null) {
             log.info("Cerrando WebDriver");
             driver.quit();

@@ -12,22 +12,22 @@ import org.testng.annotations.Parameters;
 /**
  * Clase base para todos los tests (LoginTests).
  */
-// usamos el patron Template Method
+// We use the Template Method pattern
 public abstract class BaseTest {
 
     protected WebDriver driver;
-    // creo un loggger especifico para cada clase que herede de BaseTest
+    // Creates a specific logger for each class that inherits from BaseTest
     protected final Logger log = LoggerFactory.getLogger(getClass());
 
-    // definimos un parametro para ejecutar los mismos tests en distintos navegadores
+    // Defines a parameter that allows running the same tests on different browsers
     @Parameters("browser")
-    // se ejecuta antes de cada metodo de cada test
+    // Executes before each test method
     @BeforeMethod(alwaysRun = true)
     public void setUp(@Optional("chrome") String browser) {
         log.info("Iniciando test con navegador: {}", browser);
         driver = DriverFactory.getInstance().getDriver(browser);
     }
-    // se ejecuta desp de cada test
+    // Execute after each test method
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         log.info("Finalizando test");

@@ -8,14 +8,14 @@ import org.slf4j.LoggerFactory;
 /**
  * Página luego del login exitoso (dashboard).
  */
-// usamos el patron Page Object Model (POM)
+// We use the Page Object Model (POM) pattern
 public class InventoryPage {
 
     private static final Logger log = LoggerFactory.getLogger(InventoryPage.class);
-    // web driver que viene del test
+    // WebDriver coming from the test
     private final WebDriver driver;
 
-    // Logo con texto "Swag Labs"
+    // Logo containing the text "Swag Labs"
     private final By appLogo = By.cssSelector("div.app_logo");
 
     public InventoryPage(WebDriver driver) {

@@ -13,8 +13,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class LoginTests extends BaseTest {
 
-    // UC-1: credenciales vacías
-    // DataProvider sirve para ejecutar el mismo test con distintos datos
+    // UC-1: empty credentials
+    // DataProvider is used to run the same test with different data sets
     @DataProvider(name = "uc1Data", parallel = true)
     public Object[][] uc1Data() {
         return new Object[][]{
@@ -22,9 +22,9 @@ public class LoginTests extends BaseTest {
                         "Epic sadface: Username is required"}
         };
     }
-    // este DataProvider alimenta a el test shouldShowErrorWhenCredentialsAreEmpty
+    // This DataProvider feeds the test shouldShowErrorWhenCredentialsAreEmpty
 
-    // UC-2: falta password
+    // UC-2: missing password
     @DataProvider(name = "uc2Data", parallel = true)
     public Object[][] uc2Data() {
         return new Object[][]{
@@ -32,19 +32,19 @@ public class LoginTests extends BaseTest {
                         "Epic sadface: Password is required"}
         };
     }
-    // este DataProvider alimenta a el test shouldShowErrorWhenPasswordIsMissing
+    // This DataProvider feeds the test shouldShowErrorWhenPasswordIsMissing
 
-    // UC-3: login válido – usernames aceptados con misma password
+    // UC-3: valid login — accepted usernames with the same password
     @DataProvider(name = "uc3Users", parallel = true)
     public Object[][] uc3Users() {
         return new Object[][]{
                 {"standard_user"},
-//                {"locked_out_user"},
-//                {"problem_user"},
-//                {"performance_glitch_user"}
+//                {"locked_out_user"}, --> this user is locked and cannot log in
+//                {"problem_user"}, --> this user has problems displaying images correctly
+//                {"performance_glitch_user"} --> this user has performance issues
         };
     }
-    // este DataProvider alimenta a el test shouldLoginSuccessfullyWithValidCredentials
+    // This DataProvider feeds the test shouldLoginSuccessfullyWithValidCredentials
 
     /**
      * UC-1: Login form con username y password vacíos.
@@ -53,29 +53,29 @@ public class LoginTests extends BaseTest {
     public void shouldShowErrorWhenCredentialsAreEmpty(String username,
                                                        String password,
                                                        String expectedErrorMessage) throws InterruptedException {
-        // creamos un login page del login
+        // We create a LoginPage for the login screen
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
 
-        // Paso 1: escribir cualquier cosa
+        // Step 1: type any values
         loginPage.typeUsername(username);
         loginPage.typePassword(password);
 
         Thread.sleep(1000);
 
-        // Paso 2: limpiar ambos campos
+        // Step 2: clear both fields
         loginPage.clearUsername();
         loginPage.clearPassword();
         Thread.sleep(1000);
 
-        // DEBUG: asegurarnos de que realmente quedaron vacíos
-        // obtiene lo que quedo en el input y lo limpia
+        // DEBUG: ensure that both fields are actually empty
+        // Retrieves what remains in the input and clears it if necessary
         String usernameValue = loginPage.getUsernameValue();
         String passwordValue = loginPage.getPasswordValue();
         log.info("Valor username después de limpiar: '{}'", usernameValue);
         log.info("Valor password después de limpiar: '{}'", passwordValue);
 
-        // si algún campo no está vacío lo vaciamos de nuevo
+        // If any field is not empty, we clear it again
         if (!usernameValue.isEmpty()) {
             log.warn("Username no está vacío, lo limpio nuevamente");
             loginPage.clearUsername();
@@ -85,10 +85,10 @@ public class LoginTests extends BaseTest {
             loginPage.clearPassword();
         }
 
-        // Paso 3: click en Login
+        // Step 3: click the Login button
         loginPage.clickLogin();
 
-        // Paso 4: validar mensaje que aparece con el esperado
+        // Step 4: validate that the displayed message matches the expected one
         String actualError = loginPage.getErrorMessage();
         assertThat(actualError)
                 .as("Mensaje de error UC-1")
@@ -106,7 +106,7 @@ public class LoginTests extends BaseTest {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
 
-        // Escribo username y password, pero solo limpio password
+        // I type username and password, but only clear the password field
         loginPage.typeUsername(username);
         loginPage.typePassword(password);
 
