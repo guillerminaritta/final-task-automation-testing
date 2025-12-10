@@ -1,6 +1,7 @@
 package com.epam.training.guillermina_ritta.driver;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -42,18 +43,18 @@ public class DriverFactory {
     }
 
     private WebDriver createDriver(String browser) {
-        String br = browser == null ? "chrome" : browser.toLowerCase();
-
-        switch (br) {   // Evaluates which browser to create
+        if (browser.isEmpty()) throw new InvalidArgumentException("The browser is empty");
+        switch (browser) {   // Evaluates which browser to create
             case "firefox":
                 WebDriverManager.firefoxdriver().setup();
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
                 return new FirefoxDriver(firefoxOptions);
             case "chrome":
-            default:
                 WebDriverManager.chromedriver().setup();
                 ChromeOptions chromeOptions = new ChromeOptions();
                 return new ChromeDriver(chromeOptions);
+            default:
+                throw new IllegalArgumentException("Browser " + browser + " is not supported");
         }
     }
 

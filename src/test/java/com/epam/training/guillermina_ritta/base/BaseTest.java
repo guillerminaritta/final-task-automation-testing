@@ -23,7 +23,7 @@ public abstract class BaseTest {
     @Parameters("browser")
     // Executes before each test method
     @BeforeMethod(alwaysRun = true)
-    public void setUp(@Optional("chrome") String browser) {
+    public void setUp(String browser) {
         log.info("Iniciando test con navegador: {}", browser);
         driver = DriverFactory.getInstance().getDriver(browser);
     }

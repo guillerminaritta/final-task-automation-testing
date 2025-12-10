@@ -61,12 +61,10 @@ public class LoginTests extends BaseTest {
         loginPage.typeUsername(username);
         loginPage.typePassword(password);
 
-        Thread.sleep(1000);
 
         // Step 2: clear both fields
         loginPage.clearUsername();
         loginPage.clearPassword();
-        Thread.sleep(1000);
 
         // DEBUG: ensure that both fields are actually empty
         // Retrieves what remains in the input and clears it if necessary
@@ -110,12 +108,9 @@ public class LoginTests extends BaseTest {
         loginPage.typeUsername(username);
         loginPage.typePassword(password);
 
-        Thread.sleep(1000);
         loginPage.clearPassword();
-        Thread.sleep(1000);
 
         loginPage.clickLogin();
-        Thread.sleep(1000);
 
         String actualError = loginPage.getErrorMessage();
         assertThat(actualError)
@@ -133,10 +128,7 @@ public class LoginTests extends BaseTest {
 
         loginPage.typeUsername(validUsername);
         loginPage.typePassword("secret_sauce");
-        Thread.sleep(1000);
         loginPage.clickLogin();
-
-        Thread.sleep(1000);
 
         InventoryPage inventoryPage = new InventoryPage(driver);
         String title = inventoryPage.getTitleText();
